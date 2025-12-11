@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogSphere - Modern Blog Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .article-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .article-content h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .article-content ul {
+            list-style-type: disc;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content ol {
+            list-style-type: decimal;
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .article-content blockquote {
+            border-left: 4px solid #38bdf8;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: #64748b;
+        }
+        
+        .markdown-editor {
+            min-height: 300px;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.375rem;
+            padding: 1rem;
+            outline: none;
+        }
+        
+        .markdown-editor:focus {
+            border-color: #7dd3fc;
+            box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.5);
+        }
+        
+        .dark .markdown-editor {
+            background-color: #1e293b;
+            border-color: #334155;
+            color: #f8fafc;
+        }
+        
+        .dark .markdown-editor:focus {
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200">
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+            <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-blog text-2xl text-primary-600 dark:text-primary-400"></i>
+                    <h1 class="text-xl font-bold">BlogSphere</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('home')">Home</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('articles')">Articles</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('create')">Write</a>
+                    <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('about')">About</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block"></i>
+                    </button>
+                    
+                    <button class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    
+                    <button class="hidden md:block bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition" onclick="showView('create')">
+                        Write Post
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-800 px-4 pb-4 shadow-md">
+                <div class="flex flex-col space-y-3">
+                    <a href="#" class="py-2 hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('home')">Home</a>
+                    <a href="#" class="py-2 hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('articles')">Articles</a>
+                    <a href="#" class="py-2 hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('create')">Write</a>
+                    <a href="#" class="py-2 hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('about')">About</a>
+                    <button class="w-full bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition" onclick="showView('create')">
+                        Write Post
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 py-8">
+            <!-- Home View -->
+            <div id="home-view" class="fade-in">
+                <section class="mb-16">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <h2 class="text-4xl md:text-5xl font-bold mb-6">Share Your Thoughts With The World</h2>
+                        <p class="text-xl text-gray-600 dark:text-gray-300 mb-8">BlogSphere is a platform where you can express your ideas, share knowledge, and connect with like-minded people.</p>
+                        <button class="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg text-lg font-medium transition" onclick="showView('create')">
+                            Start Writing Now
+                        </button>
+                    </div>
+                </section>
+                
+                <section>
+                    <h3 class="text-2xl font-bold mb-6 border-b pb-2">Featured Articles</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="featured-articles">
+                        <!-- Articles will be loaded here -->
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Articles View -->
+            <div id="articles-view" class="hidden fade-in">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold">All Articles</h2>
+                    <div class="flex space-x-2">
+                        <input type="text" id="search-articles" placeholder="Search articles..." class="px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <select id="sort-articles" class="px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="popular">Most Popular</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="all-articles">
+                    <!-- Articles will be loaded here -->
+                </div>
+                
+                <div class="mt-8 flex justify-center">
+                    <button id="load-more" class="bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 px-6 py-2 rounded-lg transition">
+                        Load More Articles
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Create Article View -->
+            <div id="create-view" class="hidden fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold mb-6">Create New Article</h2>
+                
+                <form id="article-form" class="space-y-6">
+                    <div>
+                        <label for="article-title" class="block text-sm font-medium mb-1">Title</label>
+                        <input type="text" id="article-title" required class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    
+                    <div>
+                        <label for="article-image" class="block text-sm font-medium mb-1">Featured Image URL</label>
+                        <input type="url" id="article-image" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                        <p class="text-xs text-gray-500 mt-1">Optional. Provide a URL for your article's featured image.</p>
+                    </div>
+                    
+                    <div>
+                        <label for="article-excerpt" class="block text-sm font-medium mb-1">Excerpt</label>
+                        <textarea id="article-excerpt" rows="3" class="w-full px-4 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                        <p class="text-xs text-gray-500 mt-1">A short summary of your article (optional).</p>
+                    </div>
+                    
+                    <div>
+                        <label for="article-content" class="block text-sm font-medium mb-1">Content</label>
+                        <div class="flex space-x-2 mb-2">
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('bold')"><i class="fas fa-bold"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('italic')"><i class="fas fa-italic"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('heading')"><i class="fas fa-heading"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('quote')"><i class="fas fa-quote-right"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('link')"><i class="fas fa-link"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('ul')"><i class="fas fa-list-ul"></i></button>
+                            <button type="button" class="p-2 bg-gray-200 dark:bg-gray-700 rounded" onclick="formatText('ol')"><i class="fas fa-list-ol"></i></button>
+                        </div>
+                        <div id="article-content" class="markdown-editor" contenteditable="true"></div>
+                        <p class="text-xs text-gray-500 mt-1">Supports Markdown formatting.</p>
+                    </div>
+                    
+                    <div class="flex justify-end space-x-4">
+                        <button type="button" class="px-6 py-2 border rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition" onclick="showView('articles')">
+                            Cancel
+                        </button>
+                        <button type="submit" class="px-6 py-2 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition">
+                            Publish Article
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Article Detail View -->
+            <div id="article-view" class="hidden fade-in max-w-4xl mx-auto">
+                <button onclick="showView('articles')" class="mb-6 flex items-center text-primary-600 dark:text-primary-400 hover:underline">
+                    <i class="fas fa-arrow-left mr-2"></i> Back to Articles
+                </button>
+                
+                <div id="article-detail">
+                    <!-- Article content will be loaded here -->
+                </div>
+            </div>
+            
+            <!-- About View -->
+            <div id="about-view" class="hidden fade-in max-w-4xl mx-auto">
+                <h2 class="text-2xl font-bold mb-6">About BlogSphere</h2>
+                
+                <div class="prose dark:prose-invert max-w-none">
+                    <p>BlogSphere is a modern blogging platform designed for writers, thinkers, and creators who want to share their ideas with the world.</p>
+                    
+                    <h3>Our Mission</h3>
+                    <p>We believe that everyone has valuable insights and stories to share. Our mission is to provide a simple, beautiful platform that makes publishing your thoughts as easy as possible.</p>
+                    
+                    <h3>Features</h3>
+                    <ul>
+                        <li>Beautiful, responsive design that works on any device</li>
+                        <li>Markdown support for rich formatting</li>
+                        <li>Dark mode for comfortable reading and writing</li>
+                        <li>Simple, intuitive interface</li>
+                    </ul>
+                    
+                    <h3>Meet the Team</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                            <div class="w-20 h-20 bg-primary-100 dark:bg-primary-900 rounded-full mb-4 flex items-center justify-center text-primary-600 dark:text-primary-300 text-2xl">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4 class="font-bold">John Doe</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Founder & Developer</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                            <div class="w-20 h-20 bg-primary-100 dark:bg-primary-900 rounded-full mb-4 flex items-center justify-center text-primary-600 dark:text-primary-300 text-2xl">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4 class="font-bold">Jane Smith</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Designer</p>
+                        </div>
+                        
+                        <div class="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm">
+                            <div class="w-20 h-20 bg-primary-100 dark:bg-primary-900 rounded-full mb-4 flex items-center justify-center text-primary-600 dark:text-primary-300 text-2xl">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4 class="font-bold">Mike Johnson</h4>
+                            <p class="text-sm text-gray-600 dark:text-gray-300">Content Editor</p>
+                        </div>
+                    </div>
+                    
+                    <p>Have questions or feedback? We'd love to hear from you!</p>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 py-8">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                        <i class="fas fa-blog text-xl text-primary-600 dark:text-primary-400"></i>
+                        <span class="font-bold">BlogSphere</span>
+                    </div>
+                    
+                    <div class="flex space-x-6 mb-4 md:mb-0">
+                        <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('home')">Home</a>
+                        <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('articles')">Articles</a>
+                        <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('create')">Write</a>
+                        <a href="#" class="hover:text-primary-600 dark:hover:text-primary-400 transition" onclick="showView('about')">About</a>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                    <p>© 2023 BlogSphere. All rights reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>

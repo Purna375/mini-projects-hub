@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify - Web Player: Music for everyone</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #121212;
+            color: white;
+        }
+        
+        .sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #535353 transparent;
+        }
+        
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #535353;
+            border-radius: 4px;
+        }
+        
+        .card-hover:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(180deg, rgba(83,83,83,0.3) 0%, rgba(18,18,18,1) 100%);
+        }
+        
+        .play-button {
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .card-container:hover .play-button {
+            opacity: 1;
+            transform: translateY(-10px);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background-color: #535353;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background-color: #1DB954;
+            width: 30%;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Main Container -->
+    <div class="flex flex-1 overflow-hidden">
+        <!-- Sidebar -->
+        <div class="sidebar w-64 bg-black p-6 hidden md:flex flex-col overflow-y-auto">
+            <div class="mb-8">
+                <a href="#" class="flex items-center">
+                    <i class="fab fa-spotify text-3xl text-green-500 mr-2"></i>
+                    <span class="text-xl font-bold">Spotify</span>
+                </a>
+            </div>
+            
+            <nav class="mb-8">
+                <ul class="space-y-4">
+                    <li>
+                        <a href="#" class="flex items-center text-white hover:text-green-500">
+                            <i class="fas fa-home text-xl mr-4"></i>
+                            <span>Home</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center text-gray-400 hover:text-white">
+                            <i class="fas fa-search text-xl mr-4"></i>
+                            <span>Search</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="flex items-center text-gray-400 hover:text-white">
+                            <i class="fas fa-book text-xl mr-4"></i>
+                            <span>Your Library</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="mb-8">
+                <div class="bg-gray-800 p-4 rounded-lg">
+                    <h3 class="text-white font-bold mb-2">Create your first playlist</h3>
+                    <p class="text-gray-400 text-sm mb-4">It's easy, we'll help you</p>
+                    <button class="bg-white text-black rounded-full px-4 py-1 text-sm font-bold hover:scale-105 transition-transform">Create playlist</button>
+                </div>
+            </div>
+            
+            <div class="mt-auto">
+                <ul class="space-y-2 text-sm text-gray-400">
+                    <li><a href="#" class="hover:text-white">Legal</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Center</a></li>
+                    <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-white">Cookies</a></li>
+                    <li><a href="#" class="hover:text-white">About Ads</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="gradient-bg p-6 sticky top-0 z-10">
+                <div class="flex justify-between items-center">
+                    <div class="flex space-x-4">
+                        <button class="bg-black bg-opacity-40 rounded-full p-2 hover:bg-opacity-60">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="bg-black bg-opacity-40 rounded-full p-2 hover:bg-opacity-60">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-white text-black rounded-full px-6 py-2 font-bold hover:scale-105 transition-transform">Upgrade</button>
+                        <div class="flex items-center bg-black bg-opacity-70 rounded-full p-1 hover:bg-opacity-90 cursor-pointer">
+                            <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center mr-2">
+                                <span class="font-bold">U</span>
+                            </div>
+                            <span class="mr-2 font-medium">User</span>
+                            <i class="fas fa-chevron-down text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <main class="p-6">
+                <!-- Welcome Section -->
+                <section class="mb-8">
+                    <h1 class="text-3xl font-bold mb-6">Good afternoon</h1>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Repeat this card 6 times -->
+                        <div class="bg-gray-800 bg-opacity-40 rounded-md p-4 flex items-center hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-blue-500 rounded mr-4"></div>
+                            <span class="font-bold">Liked Songs</span>
+                        </div>
+                        <!-- More cards... -->
+                    </div>
+                </section>
+                
+                <!-- Trending Songs Section -->
+                <section class="mb-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold hover:underline cursor-pointer">Trending songs</h2>
+                        <a href="#" class="text-sm text-gray-400 hover:text-white hover:underline">Show all</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                        <!-- Song Card 1 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab67616d00001e027846f9bcd3b6eb0a791b36f2" alt="CHAMPAIN & VACAY" class="w-full rounded-md shadow-lg">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold truncate">CHAMPAIN & VACAY</h3>
+                            <p class="text-gray-400 text-sm truncate">Travis Scott, Don Toliver</p>
+                        </div>
+                        
+                        <!-- Song Card 2 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02f2382f023664c59a74a3b346" alt="ILMB (feat. Travis Scott)" class="w-full rounded-md shadow-lg">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold truncate">ILMB (feat. Travis Scott)</h3>
+                            <p class="text-gray-400 text-sm truncate">Sheck Wes, Travis Scott</p>
+                        </div>
+                        
+                        <!-- More song cards... -->
+                    </div>
+                </section>
+                
+                <!-- Popular Artists Section -->
+                <section class="mb-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold hover:underline cursor-pointer">Popular artists</h2>
+                        <a href="#" class="text-sm text-gray-400 hover:text-white hover:underline">Show all</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                        <!-- Artist Card 1 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab6761610000517439ba6dcd4355c03de0b50918" alt="Kendrick Lamar" class="w-full rounded-full shadow-lg aspect-square object-cover">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold text-center">Kendrick Lamar</h3>
+                            <p class="text-gray-400 text-sm text-center">Artist</p>
+                        </div>
+                        
+                        <!-- Artist Card 2 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab676161000051744293385d324db8558179afd9" alt="Drake" class="w-full rounded-full shadow-lg aspect-square object-cover">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold text-center">Drake</h3>
+                            <p class="text-gray-400 text-sm text-center">Artist</p>
+                        </div>
+                        
+                        <!-- More artist cards... -->
+                    </div>
+                </section>
+                
+                <!-- Popular Albums Section -->
+                <section class="mb-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold hover:underline cursor-pointer">Popular albums and singles</h2>
+                        <a href="#" class="text-sm text-gray-400 hover:text-white hover:underline">Show all</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                        <!-- Album Card 1 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab67616d00001e0235ea219ce47813b5e2dc3745" alt="I'm The Problem" class="w-full rounded-md shadow-lg">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold truncate">I'm The Problem</h3>
+                            <p class="text-gray-400 text-sm truncate">Morgan Wallen</p>
+                        </div>
+                        
+                        <!-- Album Card 2 -->
+                        <div class="card-container group">
+                            <div class="relative mb-4">
+                                <img src="https://i.scdn.co/image/ab67616d00001e02bbd45c8d36e0e045ef640411" alt="DeBÍ TiRAR MáS FOToS" class="w-full rounded-md shadow-lg">
+                                <button class="play-button absolute bottom-2 right-2 bg-green-500 rounded-full p-3 hover:bg-green-400 hover:scale-105">
+                                    <i class="fas fa-play text-black"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-bold truncate">DeBÍ TiRAR MáS FOToS</h3>
+                            <p class="text-gray-400 text-sm truncate">Bad Bunny</p>
+                        </div>
+                        
+                        <!-- More album cards... -->
+                    </div>
+                </section>
+                
+                <!-- Featured Charts Section -->
+                <section class="mb-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold hover:underline cursor-pointer">Featured Charts</h2>
+                        <a href="#" class="text-sm text-gray-400 hover:text-white hover:underline">Show all</a>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Chart Card 1 -->
+                        <div class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://charts-images.scdn.co/assets/locale_en/regional/weekly/region_global_default.jpg" alt="Top Songs - Global" class="w-16 h-16 rounded mr-4">
+                                <div>
+                                    <h3 class="font-bold">Top Songs - Global</h3>
+                                    <p class="text-gray-400 text-sm">Your weekly update of the most played tracks right now - Global.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chart Card 2 -->
+                        <div class="bg-gray-800 bg-opacity-40 rounded-md p-4 hover:bg-gray-700 transition-colors cursor-pointer">
+                            <div class="flex items-center mb-4">
+                                <img src="https://charts-images.scdn.co/assets/locale_en/regional/weekly/region_us_default.jpg" alt="Top Songs - USA" class="w-16 h-16 rounded mr-4">
+                                <div>
+                                    <h3 class="font-bold">Top Songs - USA</h3>
+                                    <p class="text-gray-400 text-sm">Your weekly update of the most played tracks right now - USA.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- More chart cards... -->
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <!-- Player Bar -->
+    <footer class="bg-gray-900 border-t border-gray-800 p-3">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+            <!-- Song Info -->
+            <div class="flex items-center w-full md:w-1/4 mb-3 md:mb-0">
+                <img src="https://i.scdn.co/image/ab67616d00001e027846f9bcd3b6eb0a791b36f2" alt="Current song" class="w-12 h-12 rounded mr-3">
+                <div>
+                    <h4 class="font-medium text-sm">CHAMPAIN & VACAY</h4>
+                    <p class="text-gray-400 text-xs">Travis Scott, Don Toliver</p>
+                </div>
+                <button class="ml-4 text-gray-400 hover:text-white">
+                    <i class="far fa-heart"></i>
+                </button>
+            </div>
+            
+            <!-- Player Controls -->
+            <div class="w-full md:w-2/4 flex flex-col items-center">
+                <div class="flex items-center space-x-6 mb-2">
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-random"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-step-backward"></i>
+                    </button>
+                    <button class="bg-white rounded-full p-2 hover:scale-105">
+                        <i class="fas fa-play text-black"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-step-forward"></i>
+                    </button>
+                    <button class="text-gray-400 hover:text-white">
+                        <i class="fas fa-redo"></i>
+                    </button>
+                </div>
+                
+                <div class="w-full flex items-center space-x-2">
+                    <span class="text-xs text-gray-400">1:23</span>
+                    <div class="progress-bar flex-1 rounded-full">
+                        <div class="progress-fill rounded-full"></div>
+                    </div>
+                    <span class="text-xs text-gray-400">3:45</span>
+                </div>
+            </div>
+            
+            <!-- Volume Controls -->
+            <div class="w-full md:w-1/4 flex items-center justify-end space-x-3">
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-list-ul"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-laptop"></i>
+                </button>
+                <button class="text-gray-400 hover:text-white">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <div class="w-20 hidden md:block">
+                    <div class="progress-bar rounded-full">
+                        <div class="progress-fill rounded-full" style="width: 70%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle functionality would go here
+        document.addEventListener('DOMContentLoaded', function() {
+            // This is where you'd add any interactive JavaScript functionality
+            // For example, play/pause buttons, volume controls, etc.
+            
+            // Example: Add click event to all play buttons
+            const playButtons = document.querySelectorAll('.play-button');
+            playButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    // Here you would implement the play functionality
+                    console.log('Play button clicked for:', 
+                        this.closest('.card-container').querySelector('h3').textContent);
+                });
+            });
+            
+            // Example: Add hover effect to cards
+            const cards = document.querySelectorAll('.card-container');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Here you would implement the navigation to album/artist page
+                    console.log('Card clicked:', this.querySelector('h3').textContent);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

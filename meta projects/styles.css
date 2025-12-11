@@ -1,0 +1,432 @@
+<style>
+      /* Reset and Base */
+      * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", sans-serif;
+  background: #fff8f9;
+  color: #333;
+  line-height: 1.6;
+}
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header */
+.header {
+  background: #fff;
+  padding: 1rem 0;
+  /* border-bottom: 1px solid #eee; */
+  text-align: center;
+}
+.logo-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  padding: 8px 0;
+  background: linear-gradient(90deg, #fff8f9 60%, #fbeee7 100%);
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(226, 109, 90, 0.08);
+}
+
+.logo-img img {
+  height: 80px;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(226, 109, 90, 0.10);
+  background: #fff;
+  padding: 4px 10px;
+}
+
+/* Nav */
+.nav {
+  background: #e26d5a;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  padding: 0.75rem 0;
+  list-style: none;
+}
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  transition: background 0.3s ease;
+}
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Hero */
+.hero,
+.hero * {
+  border: none !important;
+  box-shadow: none;
+}
+.hero .container {  
+  border: none !important;
+  box-shadow: none;
+  background: transparent;
+}
+.hero {
+  padding: 4rem 0;
+  background: linear-gradient(120deg, #fff8f9 0%, #ffe1e6 60%, #fbeee7 100%);
+}
+.hero-content {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+.hero-text {
+  flex: 1 1 300px;
+}
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: 3rem;
+  color: #e26d5a;
+  margin-bottom: 1rem;
+}
+.hero-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+.cta-button {
+  background: #e26d5a;
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  font-weight: 600;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+.cta-button:hover {
+  background: #cf5948;
+}
+.hero-image {
+  flex: 1 1 300px;
+  text-align: center;
+}
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, #f8e6e3, #e8d5d2);
+}
+
+/* Content Grid */
+.content-grid {
+  padding: 4rem 0;
+}
+.content-grid .container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+.content-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+}
+.content-card:hover {
+  transform: translateY(-4px);
+}
+.content-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f8e6e3, #e8d5d2);
+}
+.card-content {
+  padding: 1.5rem;
+}
+.card-content h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  color: #e26d5a;
+  margin-bottom: 0.75rem;
+}
+.card-content p {
+  margin-bottom: 1rem;
+}
+.card-content a {
+  text-decoration: none;
+  color: #e26d5a;
+  font-weight: 600;
+}
+
+/* Section Styles */
+.section {
+  padding: 4rem 0;
+}
+section:target {
+  outline: 3px solid #e26d5a;
+  outline-offset: -10px;
+}
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  color: #e26d5a;
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+/* Services Section */
+.services {
+  background: #fff;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.service-item {
+  background: #fff8f9;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid #f0f0f0;
+  transition: all 0.3s ease;
+}
+
+.service-item:hover {
+  border-color: #e26d5a;
+  transform: translateY(-5px);
+}
+
+.service-icon {
+  font-size: 3rem;
+  color: #e26d5a;
+  margin-bottom: 1rem;
+}
+
+.service-item h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.service-price {
+  font-weight: 600;
+  color: #e26d5a;
+  font-size: 1.2rem;
+  margin-top: 1rem;
+}
+.nav-link:focus,
+.nav-link:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+/* Gallery Section */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  background: linear-gradient(135deg, #f8e6e3, #e8d5d2);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  color: white;
+  padding: 1.5rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover .gallery-overlay {
+  transform: translateY(0);
+}
+
+/* Tutorials Section */
+.tutorials {
+  background: #fff;
+}
+
+.tutorials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.tutorial-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-4px);
+}
+
+.tutorial-thumbnail {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #f8e6e3, #e8d5d2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.play-button {
+  background: rgba(226, 109, 90, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.play-button:hover {
+  background: #e26d5a;
+  transform: scale(1.1);
+}
+
+.tutorial-info {
+  padding: 1.5rem;
+}
+
+.tutorial-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.tutorial-duration {
+  color: #e26d5a;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Footer */
+.footer {
+  background: #333;
+  color: #eee;
+  padding: 2rem 0;
+}
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15rem;
+}
+.footer-left,
+.footer-right {
+  flex: 1 1 250px;
+}
+.footer-logo {
+  display: start;
+  margin-bottom: 2rem;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  padding: 8px 0;
+}
+
+.footer-logo img {
+  height: 80px;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(226, 109, 90, 0.10);
+  background: #fff;
+  padding: 4px 10px;
+}
+
+
+.social-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.social-links a {
+  color: #e26d5a;
+  font-size: 1.5rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(226, 109, 90, 0.1);
+}
+
+.social-links a:hover {
+  background: #e26d5a;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  .hero-image img {
+    max-width: 100%;
+  }
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+}

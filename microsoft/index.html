@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft Store - Download apps, games & more for your Windows PC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dark {
+            background-color: #1a202c;
+            color: #e2e8f0;
+        }
+        .dark .bg-white {
+            background-color: #2d3748;
+        }
+        .dark .text-gray-700 {
+            color: #e2e8f0;
+        }
+        .dark .text-gray-600 {
+            color: #cbd5e0;
+        }
+        .dark .bg-gray-50 {
+            background-color: #1a202c;
+        }
+        .dark .border-gray-300 {
+            border-color: #4a5568;
+        }
+        .dark .shadow-md {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+        }
+        .dark .bg-gray-800 {
+            background-color: #1a202c;
+        }
+        .dark .text-gray-400 {
+            color: #a0aec0;
+        }
+        .dark .border-gray-700 {
+            border-color: #4a5568;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0078d4 0%, #106ebe 100%);
+        }
+        .app-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .category-btn.active {
+            border-bottom: 3px solid #0078d4;
+            color: #0078d4;
+        }
+        .search-bar:focus {
+            outline: 2px solid #0078d4;
+        }
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+        .carousel-item {
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Logo and Nav -->
+            <div class="flex items-center space-x-8">
+                <a href="#" class="flex items-center">
+                    <img src="https://img.icons8.com/color/48/microsoft.png" alt="Microsoft" class="h-8">
+                    <span class="ml-2 text-xl font-semibold">Microsoft Store</span>
+                </a>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Home</a>
+                    <div class="dropdown relative">
+                        <button class="text-gray-700 hover:text-blue-600 font-medium flex items-center">
+                            Categories <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                        </button>
+                        <div class="dropdown-menu absolute hidden bg-white shadow-lg rounded-md mt-2 py-2 w-48 z-50">
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Games</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Productivity</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Entertainment</a>
+                            <a href="#" class="block px-4 py-2 hover:bg-gray-100">Education</a>
+                        </div>
+                    </div>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Deals</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">My Library</a>
+                </nav>
+            </div>
+
+            <!-- Search and User -->
+            <div class="flex items-center space-x-4">
+                <button id="theme-toggle" class="text-gray-700 hover:text-blue-600">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="Search apps, games..." 
+                           class="search-bar border border-gray-300 rounded-full py-2 px-4 pl-10 w-64 focus:outline-none">
+                    <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                </div>
+                <button class="md:hidden text-gray-700">
+                    <i class="fas fa-search text-xl"></i>
+                </button>
+                <a href="#" class="text-gray-700 hover:text-blue-600">
+                    <i class="fas fa-shopping-cart text-xl"></i>
+                </a>
+                <a href="#" class="text-gray-700 hover:text-blue-600">
+                    <i class="fas fa-user-circle text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden bg-white py-2 px-4 border-b">
+        <div class="relative">
+            <input type="text" placeholder="Search apps, games..." 
+                   class="search-bar border border-gray-300 rounded-full py-2 px-4 pl-10 w-full focus:outline-none">
+            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Discover amazing apps for your Windows PC</h1>
+                    <p class="text-xl mb-6">Download games, productivity tools, entertainment apps and more from the Microsoft Store.</p>
+                    <button class="bg-white text-blue-600 font-semibold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-300">
+                        Explore Now
+                    </button>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732221.png" alt="Windows PC" class="h-64">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex overflow-x-auto space-x-6 pb-2 scrollbar-hide">
+                <button class="category-btn active px-4 py-2 whitespace-nowrap font-medium text-gray-700">All Apps</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Games</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Productivity</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Entertainment</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Education</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Utilities</button>
+                <button class="category-btn px-4 py-2 whitespace-nowrap font-medium text-gray-700">Social</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Apps -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-8">Featured Apps</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- App Card 1 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="p-4">
+                        <img src="https://store-images.s-microsoft.com/image/apps.37935.9007199266246367.4d45042b-d7a5-4a83-be66-97779553b24d.5d82b8eb-9736-488a-8f5e-5a2f6e91b307" alt="Spotify" class="w-full h-40 object-contain mb-4">
+                        <h3 class="font-bold text-lg mb-1">Spotify Music</h3>
+                        <p class="text-gray-600 text-sm mb-3">Stream millions of songs</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">4.7 (1.2M)</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Get
+                        </button>
+                    </div>
+                </div>
+
+                <!-- App Card 2 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="p-4">
+                        <img src="https://store-images.s-microsoft.com/image/apps.46787.9007199266246367.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Netflix" class="w-full h-40 object-contain mb-4">
+                        <h3 class="font-bold text-lg mb-1">Netflix</h3>
+                        <p class="text-gray-600 text-sm mb-3">Watch TV shows and movies</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">4.2 (890K)</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Get
+                        </button>
+                    </div>
+                </div>
+
+                <!-- App Card 3 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="p-4">
+                        <img src="https://store-images.s-microsoft.com/image/apps.31120.9007199266246367.4d45042b-d7a5-4a83-be66-97779553b24d.5d82b8eb-9736-488a-8f5e-5a2f6e91b307" alt="Zoom" class="w-full h-40 object-contain mb-4">
+                        <h3 class="font-bold text-lg mb-1">Zoom</h3>
+                        <p class="text-gray-600 text-sm mb-3">Video conferencing and webinars</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">4.9 (2.1M)</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Get
+                        </button>
+                    </div>
+                </div>
+
+                <!-- App Card 4 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="p-4">
+                        <img src="https://store-images.s-microsoft.com/image/apps.64887.9007199266246367.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Minecraft" class="w-full h-40 object-contain mb-4">
+                        <h3 class="font-bold text-lg mb-1">Minecraft</h3>
+                        <p class="text-gray-600 text-sm mb-3">Build, explore and survive</p>
+                        <div class="flex items-center mb-3">
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <span class="text-gray-500 text-sm ml-2">5.0 (4.5M)</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            $6.99
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Games Section -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Popular Games</h2>
+                <a href="#" class="text-blue-600 font-medium hover:underline">See all</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Game Card 1 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://store-images.s-microsoft.com/image/apps.21033.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Forza Horizon 5" class="w-full h-40 object-cover">
+                        <div class="absolute top-2 right-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                            -20%
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Forza Horizon 5</h3>
+                        <p class="text-gray-600 text-sm mb-3">Open-world racing game</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm ml-2">4.8</span>
+                            </div>
+                            <div class="flex items-center">
+                                <span class="text-gray-400 line-through mr-2">$59.99</span>
+                                <span class="font-bold">$47.99</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Card 2 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://store-images.s-microsoft.com/image/apps.38361.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Halo Infinite" class="w-full h-40 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Halo Infinite</h3>
+                        <p class="text-gray-600 text-sm mb-3">Master Chief returns</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm ml-2">4.2</span>
+                            </div>
+                            <span class="font-bold">$59.99</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Card 3 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://store-images.s-microsoft.com/image/apps.34183.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Sea of Thieves" class="w-full h-40 object-cover">
+                        <div class="absolute top-2 right-2 bg-green-500 text-white text-xs font-bold px-2 py-1 rounded">
+                            Free
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Sea of Thieves</h3>
+                        <p class="text-gray-600 text-sm mb-3">Pirate adventure game</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm ml-2">4.9</span>
+                            </div>
+                            <span class="font-bold text-green-600">Free</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Install
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Card 4 -->
+                <div class="app-card bg-white rounded-lg shadow-md overflow-hidden transition duration-300">
+                    <div class="relative">
+                        <img src="https://store-images.s-microsoft.com/image/apps.56238.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Age of Empires IV" class="w-full h-40 object-cover">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-bold text-lg mb-1">Age of Empires IV</h3>
+                        <p class="text-gray-600 text-sm mb-3">Real-time strategy</p>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                                <span class="text-gray-500 text-sm ml-2">4.6</span>
+                            </div>
+                            <span class="font-bold">$49.99</span>
+                        </div>
+                        <button class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold">Today's Deals</h2>
+                <a href="#" class="text-blue-600 font-medium hover:underline">See all deals</a>
+            </div>
+            <div class="relative overflow-hidden">
+                <div class="carousel-container flex transition-transform duration-300">
+                    <!-- Deal 1 -->
+                    <div class="carousel-item w-full md:w-1/2 lg:w-1/3 px-2 flex-shrink-0">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="relative">
+                                <img src="https://store-images.s-microsoft.com/image/apps.47187.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Adobe Photoshop" class="w-full h-48 object-cover">
+                                <div class="absolute top-0 left-0 bg-red-600 text-white font-bold px-3 py-1">
+                                    50% OFF
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg mb-1">Adobe Photoshop</h3>
+                                <p class="text-gray-600 text-sm mb-3">Professional photo editing</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-gray-400 line-through mr-2">$239.88/yr</span>
+                                        <span class="font-bold text-red-600">$119.94/yr</span>
+                                    </div>
+                                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Limited time</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deal 2 -->
+                    <div class="carousel-item w-full md:w-1/2 lg:w-1/3 px-2 flex-shrink-0">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="relative">
+                                <img src="https://store-images.s-microsoft.com/image/apps.31120.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Microsoft 365" class="w-full h-48 object-cover">
+                                <div class="absolute top-0 left-0 bg-red-600 text-white font-bold px-3 py-1">
+                                    30% OFF
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg mb-1">Microsoft 365 Family</h3>
+                                <p class="text-gray-600 text-sm mb-3">Office apps + 1TB cloud storage</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-gray-400 line-through mr-2">$99.99/yr</span>
+                                        <span class="font-bold text-red-600">$69.99/yr</span>
+                                    </div>
+                                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">Best deal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deal 3 -->
+                    <div class="carousel-item w-full md:w-1/2 lg:w-1/3 px-2 flex-shrink-0">
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                            <div class="relative">
+                                <img src="https://store-images.s-microsoft.com/image/apps.64887.13510798887590667.6d642f79-379b-46e0-8ac6-61c44188e327.5f3c8a3c-4d9a-4e3e-96a5-9a5c7b9a5b5d" alt="Minecraft" class="w-full h-48 object-cover">
+                                <div class="absolute top-0 left-0 bg-red-600 text-white font-bold px-3 py-1">
+                                    25% OFF
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg mb-1">Minecraft Dungeons</h3>
+                                <p class="text-gray-600 text-sm mb-3">Action-adventure dungeon crawler</p>
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center">
+                                        <span class="text-gray-400 line-through mr-2">$19.99</span>
+                                        <span class="font-bold text-red-600">$14.99</span>
+                                    </div>
+                                    <span class="text-xs bg-red-100 text-red-800 px-2 py-1 rounded">New</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-prev absolute left-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full shadow-md p-2 z-10">
+                    <i class="fas fa-chevron-left text-gray-700"></i>
+                </button>
+                <button class="carousel-next absolute right-0 top-1/2 transform -translate-y-1/2 bg-white rounded-full shadow-md p-2 z-10">
+                    <i class="fas fa-chevron-right text-gray-700"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-12 bg-blue-600 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-xl mb-6 max-w-2xl mx-auto">Subscribe to our newsletter for the latest app releases, deals, and updates.</p>
+            <div class="flex flex-col sm:flex-row justify-center max-w-md mx-auto">
+                <input type="email" placeholder="Your email address" class="px-4 py-3 rounded-l-full sm:rounded-r-none rounded-r-full mb-2 sm:mb-0 w-full focus:outline-none">
+                <button class="bg-white text-blue-600 font-semibold px-6 py-3 rounded-r-full sm:rounded-l-none rounded-l-full hover:bg-gray-100 transition duration-300">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-400">Apps</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Games</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Movies & TV</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Books</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Devices</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Account</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-400">My Library</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Purchase History</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Payment Options</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Redeem Code</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Account Settings</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-blue-400">Help Center</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Refunds</a></li>
+                        <li><a href="#" class="hover:text-blue-400">System Requirements</a></li>
+                        <li><a href="#" class="hover:text-blue-400">Accessibility</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold mb-4">Follow Us</h3>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-2xl hover:text-blue-400"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-2xl hover:text-blue-400"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-2xl hover:text-blue-400"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-2xl hover:text-blue-400"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="text-sm text-gray-400">Download the Microsoft Store app</p>
+                    <div class="flex space-x-2 mt-2">
+                        <a href="#"><img src="https://img.icons8.com/color/48/000000/apple-app-store--v3.png" alt="App Store" class="h-10"></a>
+                        <a href="#"><img src="https://img.icons8.com/color/48/000000/google-play.png" alt="Google Play" class="h-10"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-sm text-gray-400">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        <span>&copy; 2023 Microsoft. All rights reserved.</span>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="#" class="hover:text-blue-400">Terms of Use</a>
+                        <a href="#" class="hover:text-blue-400">Privacy Policy</a>
+                        <a href="#" class="hover:text-blue-400">Cookies</a>
+                        <a href="#" class="hover:text-blue-400">Trademarks</a>
+                        <a href="#" class="hover:text-blue-400">About our ads</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        const currentTheme = localStorage.getItem('theme');
+        
+        if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+            document.body.classList.add('dark');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark');
+            const theme = document.body.classList.contains('dark') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            if (theme === 'dark') {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+        });
+
+        // Category buttons
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Carousel functionality
+        const carousel = document.querySelector('.carousel-container');
+        const items = document.querySelectorAll('.carousel-item');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        
+        let currentIndex = 0;
+        const itemWidth = items[0].clientWidth;
+        const visibleItems = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+        
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+        }
+        
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < items.length - visibleItems) {
+                currentIndex++;
+                updateCarousel();
+            }
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateCarousel();
+            }
+        });
+        
+        // Responsive adjustments
+        window.addEventListener('resize', () => {
+            const newVisibleItems = window.innerWidth >= 1024 ? 3 : window.innerWidth >= 768 ? 2 : 1;
+            if (currentIndex > items.length - newVisibleItems) {
+                currentIndex = Math.max(0, items.length - newVisibleItems);
+                updateCarousel();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<script>
+    // Core initialization with proper sequence
+    document.addEventListener("DOMContentLoaded", () => {
+      let scenes = new Map();
+      let renderers = new Map();
+      let isInitialized = false;
+      let rafId;
+    
+      // 1. Scene Management System
+      const SceneManager = {
+        init(sceneName, camera, renderer, animate) {
+          const scene = new THREE.Scene();
+          scenes.set(sceneName, { scene, camera, animate });
+          renderers.set(sceneName, renderer);
+          return scene;
+        },
+    
+        animate() {
+          scenes.forEach(({ animate }, name) => {
+            if (animate) animate();
+          });
+          rafId = requestAnimationFrame(SceneManager.animate);
+        },
+    
+        cleanup() {
+          cancelAnimationFrame(rafId);
+          scenes.forEach((sceneObj, name) => {
+            const renderer = renderers.get(name);
+            if (renderer) {
+              renderer.dispose();
+              const canvas = renderer.domElement;
+              canvas.parentElement?.removeChild(canvas);
+            }
+          });
+          scenes.clear();
+          renderers.clear();
+        }
+      };
+    
+      // 2. Animation System
+      const AnimationSystem = {
+        initScrollAnimations() {
+          // Skill cards
+          gsap.from(".skill-card", {
+            scrollTrigger: {
+              trigger: ".skills-container",
+              start: "top 80%",
+              toggleActions: "play none none reverse"
+            },
+            y: 50,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2
+          });
+    
+          // Project cards
+          gsap.from(".project-card", {
+            scrollTrigger: {
+              trigger: ".project-gallery",
+              start: "top 80%"
+            },
+            y: 50,
+            opacity: 0,
+            stagger: 0.2
+          });
+    
+          // Blog and testimonial animations
+          ['.blog-card', '.testimonial-card'].forEach(selector => {
+            gsap.from(selector, {
+              scrollTrigger: {
+                trigger: selector,
+                start: "top 90%"
+              },
+              y: 30,
+              opacity: 0,
+              stagger: 0.2
+            });
+          });
+        },
+    
+        initHoverEffects() {
+          // Hover effects for cards
+          const cards = document.querySelectorAll('.project-card, .blog-card, .testimonial-card');
+          cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+              gsap.to(card, {
+                y: -10,
+                duration: 0.3,
+                ease: "power2.out"
+              });
+            });
+    
+            card.addEventListener('mouseleave', () => {
+              gsap.to(card, {
+                y: 0,
+                duration: 0.3
+              });
+            });
+          });
+        }
+      };
+    
+      // 3. Scene Initializations
+      function initHeroScene() {
+        heroScene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(
+            75,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            1000
+          );
+          const renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+          });
+
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          renderer.setClearColor(0x000000, 0);
+
+          const heroSection = document.querySelector(".hero");
+          const canvas = renderer.domElement;
+          canvas.style.opacity = "0";
+          heroSection.insertBefore(canvas, heroSection.firstChild);
+
+          // Fade in the canvas after text animation
+          gsap.to(canvas, {
+            opacity: 1,
+            duration: 1,
+            delay: 1.5,
+            ease: "power2.inOut",
+          });
+
+          const particleGeometry = new THREE.BufferGeometry();
+          const particleMaterial = new THREE.PointsMaterial({
+            color: 0x8e2de2,
+            size: 0.02,
+            transparent: true,
+            blending: THREE.AdditiveBlending,
+            opacity: 0.8,
+          });
+
+          const particleCount = 1000;
+          const particlePositions = new Float32Array(particleCount * 3);
+
+          for (let i = 0; i < particleCount * 3; i += 3) {
+            particlePositions[i] = (Math.random() - 0.5) * 10;
+            particlePositions[i + 1] = (Math.random() - 0.5) * 10;
+            particlePositions[i + 2] = (Math.random() - 0.5) * 10;
+          }
+
+          particleGeometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(particlePositions, 3)
+          );
+          heroParticles = new THREE.Points(particleGeometry, particleMaterial);
+          heroScene.add(heroParticles);
+
+          camera.position.z = 5;
+
+          function animateHero() {
+            requestAnimationFrame(animateHero);
+            heroParticles.rotation.x += 0.0003;
+            heroParticles.rotation.y += 0.0005;
+            renderer.render(heroScene, camera);
+          }
+
+          animateHero();
+        }
+
+      // Add these missing scene initialization functions
+function initProjectsScene() {
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  const scene = SceneManager.init('projects', camera, renderer, animateProjects);
+  
+  // Create network effect
+  const points = [];
+  for (let i = 0; i < 100; i++) {
+    points.push(new THREE.Vector3(
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10,
+      (Math.random() - 0.5) * 10
+    ));
+  }
+
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  const material = new THREE.LineBasicMaterial({
+    color: 0x8e2de2,
+    transparent: true,
+    opacity: 0.3
+  });
+
+  const projectsObjects = new THREE.LineSegments(geometry, material);
+  scene.add(projectsObjects);
+  camera.position.z = 5;
+
+  return scene;
+}
+
+function initContactScene() {
+  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  const scene = SceneManager.init('contact', camera, renderer, animateContact);
+  
+  // Create wave effect
+  const geometry = new THREE.PlaneGeometry(20, 20, 50, 50);
+  const material = new THREE.MeshPhongMaterial({
+    color: 0x8e2de2,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.3
+  });
+
+  const waves = new THREE.Mesh(geometry, material);
+  waves.rotation.x = -Math.PI / 2;
+  scene.add(waves);
+
+  const light = new THREE.DirectionalLight(0xffffff, 1);
+  light.position.set(0, 5, 5);
+  scene.add(light);
+
+  camera.position.z = 5;
+
+  return scene;
+}
+    
+      function initSkillsScene() {
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        const scene = SceneManager.init('skills', camera, renderer, animateSkills);
+        
+        // Skills scene setup code...
+        // ...existing skills scene initialization...
+    
+        return scene;
+      }
+    
+      // 4. Utility Functions
+      const Utils = {
+        debounce(func, wait) {
+          let timeout;
+          return function executedFunction(...args) {
+            const later = () => {
+              clearTimeout(timeout);
+              func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+          };
+        },
+    
+        handleResize() {
+          scenes.forEach((sceneObj, name) => {
+            const { camera } = sceneObj;
+            const renderer = renderers.get(name);
+            if (camera && renderer) {
+              camera.aspect = window.innerWidth / window.innerHeight;
+              camera.updateProjectionMatrix();
+              renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+          });
+        },
+    
+        setupCursor() {
+          const cursor = document.querySelector('#cursor');
+          const cursorBlur = document.querySelector('#cursor-blur');
+          if (!cursor || !cursorBlur) return;
+    
+          let mouseX = 0, mouseY = 0;
+          let cursorX = 0, cursorY = 0;
+    
+          document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            gsap.to(cursor, {
+              x: mouseX,
+              y: mouseY,
+              duration: 0.1
+            });
+            
+            gsap.to(cursorBlur, {
+              x: mouseX,
+              y: mouseY,
+              duration: 0.3
+            });
+          }, { passive: true });
+        }
+      };
+
+      // Add these animation functions
+function animateHero(scene, camera) {
+  if (heroParticles) {
+    heroParticles.rotation.x += 0.0003;
+    heroParticles.rotation.y += 0.0005;
+  }
+}
+
+function animateSkills(scene, camera) {
+  if (skillsGeometry) {
+    skillsGeometry.forEach((mesh, i) => {
+      mesh.rotation.x += 0.01;
+      mesh.rotation.y += 0.01;
+      mesh.position.y = Math.sin(Date.now() * 0.001 + i) * 0.5;
+    });
+  }
+}
+
+function animateProjects(scene, camera) {
+  if (projectsObjects) {
+    projectsObjects.rotation.x += 0.001;
+    projectsObjects.rotation.y += 0.001;
+  }
+}
+
+function animateContact(scene, camera) {
+  if (contactWaves) {
+    const positions = contactWaves.geometry.attributes.position;
+    for (let i = 0; i < positions.count; i++) {
+      const x = positions.getX(i);
+      const y = positions.getY(i);
+      positions.setZ(i, Math.sin(x + Date.now() * 0.001) * Math.cos(y + Date.now() * 0.001) * 0.5);
+    }
+    positions.needsUpdate = true;
+  }
+}
+// Add loading handler
+function setupLoading() {
+  const loader = document.querySelector('.loading');
+  if (loader) {
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        loader.classList.add('hide');
+        setTimeout(() => loader.remove(), 500);
+      }, 1000);
+    });
+  }
+}
+// Add auto-scroll initialization
+function initAutoScroll() {
+  const containers = ['.blog-container', '.testimonials-container'];
+  const scrollIntervals = new Map();
+
+  containers.forEach(selector => {
+    const container = document.querySelector(selector);
+    if (!container || container.children.length <= 2) return;
+
+    function scrollNext() {
+      const cardWidth = container.children[0].offsetWidth + 30;
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      const nextScroll = container.scrollLeft + cardWidth;
+      
+      container.scrollTo({
+        left: nextScroll > maxScroll ? 0 : nextScroll,
+        behavior: 'smooth'
+      });
+    }
+
+    const interval = setInterval(scrollNext, 5000);
+    scrollIntervals.set(selector, interval);
+
+    container.addEventListener('mouseenter', () => {
+      clearInterval(scrollIntervals.get(selector));
+    });
+
+    container.addEventListener('mouseleave', () => {
+      scrollIntervals.set(selector, setInterval(scrollNext, 5000));
+    });
+  });
+}
+    
+      // 5. Event Listeners
+      function setupEventListeners() {
+        window.addEventListener('resize', Utils.debounce(Utils.handleResize, 250));
+        window.addEventListener('unload', SceneManager.cleanup);
+        window.addEventListener('error', (event) => {
+          console.error('Error occurred:', event.error);
+          SceneManager.cleanup();
+          setTimeout(init, 1000);
+        });
+      }
+    
+      // 6. Main Initialization
+      function init() {
+        if (typeof THREE === "undefined" || typeof gsap === "undefined") {
+          requestAnimationFrame(init);
+          return;
+        }
+    
+        if (isInitialized) return;
+        isInitialized = true;
+    
+        gsap.registerPlugin(ScrollTrigger);
+        
+        Promise.all([
+          initHeroScene(),
+          initSkillsScene(),
+          initProjectsScene(),
+          initContactScene()
+        ]).then(() => {
+          SceneManager.animate();
+          AnimationSystem.initScrollAnimations();
+          AnimationSystem.initHoverEffects();
+          Utils.setupCursor();
+          setupEventListeners();
+        });
+      }
+    
+      // Start initialization
+      init();
+    });
+    </script>
